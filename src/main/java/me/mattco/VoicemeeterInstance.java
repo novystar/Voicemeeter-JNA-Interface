@@ -1,4 +1,4 @@
-/*
+package me.mattco;/*
  * COPYRIGHT: Vincent Burel (c) 2015 All Rights Reserved
  */
 
@@ -10,7 +10,7 @@ import java.util.List;
 
 /**
  * JNA interface modelling the VoicemeeterRemote.h file found in the
- * Voicemeeter Remote API Pack, version 6. All comments been have taken from the
+ * me.mattco.Voicemeeter Remote API Pack, version 6. All comments been have taken from the
  * VoicemeeterRemote.h header file.
  */
 @SuppressWarnings("unused")
@@ -21,19 +21,19 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     //******************************************************************************//
 
     /**
-     * Opens the communication pipe with Voicemeeter. Must be called on software
+     * Opens the communication pipe with me.mattco.Voicemeeter. Must be called on software
      * startup.
      *
      * @return Status code
      *              0:  OK (no error)
-     *              1:  OK, however Voicemeeter is not open
+     *              1:  OK, however me.mattco.Voicemeeter is not open
      *              -1: Cannot get the client
      *              -2: Unexpected login (The client was already logged in)
      */
     int VBVMR_Login();
 
     /**
-     * Closes the communication pipe with Voicemeeter. Must be called on software
+     * Closes the communication pipe with me.mattco.Voicemeeter. Must be called on software
      * shutdown.
      *
      * @return Status code
@@ -42,14 +42,14 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     int VBVMR_Logout();
 
     /**
-     * Run the Voicemeeter application. Gets the directory and runs the program.
+     * Run the me.mattco.Voicemeeter application. Gets the directory and runs the program.
      *
-     * @param type Voicemeeter type.
-     *                  1: Voicemeeter
-     *                  2: Voicemeeter Banana
+     * @param type me.mattco.Voicemeeter type.
+     *                  1: me.mattco.Voicemeeter
+     *                  2: me.mattco.Voicemeeter Banana
      * @return Status code
      *              0:  OK (no error)
-     *              -1: Voicemeeter not installed
+     *              -1: me.mattco.Voicemeeter not installed
      */
     int VBVMR_RunVoicemeeter(int type);
 
@@ -59,11 +59,11 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     //******************************************************************************//
 
     /**
-     * Gets Voicemeeter type.
+     * Gets me.mattco.Voicemeeter type.
      *
      * @param type 32bit long pointer that will receive the type.
-     *                  1: Voicemeeter
-     *                  2: Voicemeeter Banana
+     *                  1: me.mattco.Voicemeeter
+     *                  2: me.mattco.Voicemeeter Banana
      * @return Status code
      *              0:  OK (no error)
      *              -1: Cannot get client
@@ -72,7 +72,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     int VBVMR_GetVoicemeeterType(Pointer type);
 
     /**
-     * Gets Voicemeeter version.
+     * Gets me.mattco.Voicemeeter version.
      * @param version 32bit int pointer that will receive the version
      *                v1 = (version & 0xFF000000) >> 24;
      *                v2 = (version & 0x00FF0000) >> 16;
@@ -140,7 +140,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     /**
      * Get level data. Not thread safe.
      *
-     * Voicemeeter Channel Assignment:
+     * me.mattco.Voicemeeter Channel Assignment:
      *
      *      | Strip 1 | Strip 2|              Virtual Input             |
      *      |---------|--------|----------------------------------------|
@@ -150,7 +150,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
      *      +----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+
      *      | 00 | 01 | 02 | 03 | 04 | 05 | 06 | 07 | 08 | 09 | 10 | 11 | 12 | 13 | 14 | 15 |
      *
-     * Voicemeeter Banana Channel Assignment:
+     * me.mattco.Voicemeeter Banana Channel Assignment:
      *
      *       | Strip 1 | Strip 2 | Strip 3 |             Virtual Input             |            Virtual Input AUX          |
      *       +----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+----+
@@ -184,7 +184,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     int VBVMR_GetLevel(int type, int channel, Pointer value);
 
     /**
-     * Gets MIDI message from MIDI input devices used by Voicemeeter MIDI mapping.
+     * Gets MIDI message from MIDI input devices used by me.mattco.Voicemeeter MIDI mapping.
      * Not thread safe.
      *
      * @param midiBuffer Pointer for MIDI buffer. Expected messages size is below
@@ -243,7 +243,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     /**
      * Set one or several parameter using a script less the 48 kB. Separate
      * different assignments with ',', ';', or '\n'. See the scripts folder in the
-     * Voicemeeter Remote API pack for examples.
+     * me.mattco.Voicemeeter Remote API pack for examples.
      *
      * @param paramScript ASCII string pointer containing the script.
      * @return Status code
@@ -337,7 +337,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
 
     // All I/O
     // audiobuffer = (VBVMR_LPT_AUDIOBUFFER) data
-    // nnn = 1 if syncronized with Voicemeeter
+    // nnn = 1 if syncronized with me.mattco.Voicemeeter
     int VBVMR_CBCOMMAND_BUFFER_MAIN = 20;
 
     // Process input insert
@@ -353,10 +353,10 @@ public interface VoicemeeterInstance extends StdCallLibrary {
      * Register your audio callback function to receive real time audio buffer.
      * It's possible to register up to three different audio callbacks in the same
      * application or in three different applications. In the same application, it
-     * is possible because Voicemeeter provides three kinds of audio streams:
-     *      - Audio Input Insert: Processes all Voicemeeter inputs as insert
-     *      - Audio Output Insert: Processes all Voicemeeter BUS outputs as insert
-     *      - All Audio I/O: Processes all Voicemeeter I/O
+     * is possible because me.mattco.Voicemeeter provides three kinds of audio streams:
+     *      - Audio Input Insert: Processes all me.mattco.Voicemeeter inputs as insert
+     *      - Audio Output Insert: Processes all me.mattco.Voicemeeter BUS outputs as insert
+     *      - All Audio I/O: Processes all me.mattco.Voicemeeter I/O
      *
      * Note: A single callback can be used to receive the three possible audio
      * streams.
@@ -389,7 +389,7 @@ public interface VoicemeeterInstance extends StdCallLibrary {
     int VBVMR_AudioCallbackStop();
 
     /**
-     * Unregister your callback and release the Voicemeeter virtual driver. This
+     * Unregister your callback and release the me.mattco.Voicemeeter virtual driver. This
      * function will automatically call VBVMR_AudioCallbackStop().
      *
      * @return Status Code

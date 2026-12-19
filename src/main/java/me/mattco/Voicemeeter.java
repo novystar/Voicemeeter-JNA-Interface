@@ -1,14 +1,15 @@
+package me.mattco;
+
 import com.sun.jna.Memory;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
-import lombok.Data;
 
 @SuppressWarnings("Duplicates")
 public class Voicemeeter {
     private static VoicemeeterInstance instance;
 
-    public static String DEFAULT_VM_WINDOWS_64BIT_PATH = "C:/Program Files (x86)/VB/Voicemeeter/VoicemeeterRemote64.dll";
-    public static String DEFAULT_VM_WINDOWS_32BIT_PATH = "C:/Program Files (x86)/VB/Voicemeeter/VoicemeeterRemote.dll";
+    public static String DEFAULT_VM_WINDOWS_64BIT_PATH = "C:/Program Files (x86)/VB/me.mattco.Voicemeeter/VoicemeeterRemote64.dll";
+    public static String DEFAULT_VM_WINDOWS_32BIT_PATH = "C:/Program Files (x86)/VB/me.mattco.Voicemeeter/VoicemeeterRemote.dll";
 
     public static void init() {
         init(true);
@@ -33,9 +34,9 @@ public class Voicemeeter {
             case 0:
                 break;
             case 1:
-                throw new VoicemeeterException("Voicemeeter is not open");
+                throw new VoicemeeterException("me.mattco.Voicemeeter is not open");
             case -1:
-                throw new VoicemeeterException("Unable to get the Voicemeeter client");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter client");
             case -2:
                 throw new VoicemeeterException("Unexpected login (The client is already logged in)");
             default:
@@ -56,7 +57,7 @@ public class Voicemeeter {
             case 0:
                 break;
             case -1:
-                throw new VoicemeeterException("Voicemeeter is not installed");
+                throw new VoicemeeterException("me.mattco.Voicemeeter is not installed");
             default:
                 throw new VoicemeeterException("Unexpected function return value. Function returned " + val);
         }
@@ -69,9 +70,9 @@ public class Voicemeeter {
             case 0:
                 return type.getInt(0);
             case -1:
-                throw new VoicemeeterException("Unable to get the Voicemeeter client");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter client");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             default:
                 throw new VoicemeeterException("Unexpected function return value. Function returned " + val);
         }
@@ -84,9 +85,9 @@ public class Voicemeeter {
             case 0:
                 return version.getInt(0);
             case -1:
-                throw new VoicemeeterException("Unable to get the Voicemeeter client");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter client");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             default:
                 throw new VoicemeeterException("Unexpected function return value. Function returned " + val);
         }
@@ -102,7 +103,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             default:
                 throw new VoicemeeterException("Unexpected function return value. Function returned " + val);
         }
@@ -119,7 +120,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("Unknown parameter name");
             case -5:
@@ -140,7 +141,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("Unknown parameter name");
             case -5:
@@ -161,7 +162,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("Unknown parameter name");
             case -5:
@@ -181,7 +182,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("No level value available");
             case -4:
@@ -199,7 +200,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -5:
             case -6:
                 throw new VoicemeeterException("No MIDI data available");
@@ -221,7 +222,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("Unknown parameter name");
             default:
@@ -240,7 +241,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("Unknown parameter name");
             default:
@@ -259,7 +260,7 @@ public class Voicemeeter {
             case -1:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             case -3:
                 throw new VoicemeeterException("Unknown parameter name");
             default:
@@ -279,7 +280,7 @@ public class Voicemeeter {
             case -4:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             default:
                 if (val > 0)
                     throw new VoicemeeterException("Script error on line " + val);
@@ -300,7 +301,7 @@ public class Voicemeeter {
             case -4:
                 throw new VoicemeeterException("An error has occurred");
             case -2:
-                throw new VoicemeeterException("Unable to get the Voicemeeter server");
+                throw new VoicemeeterException("Unable to get the me.mattco.Voicemeeter server");
             default:
                 if (val > 0)
                     throw new VoicemeeterException("Script error on line " + val);
@@ -365,10 +366,35 @@ public class Voicemeeter {
         return desc;
     }
 
-    @Data
     private static class DeviceDescription {
+        public int getType() {
+            return type;
+        }
+
+        public void setType(int type) {
+            this.type = type;
+        }
+
         private int type;
+
+        public String getName() {
+            return name;
+        }
+
+        public void setName(String name) {
+            this.name = name;
+        }
+
         private String name;
+
+        public String getHardwareId() {
+            return hardwareId;
+        }
+
+        public void setHardwareId(String hardwareId) {
+            this.hardwareId = hardwareId;
+        }
+
         private String hardwareId;
     }
 

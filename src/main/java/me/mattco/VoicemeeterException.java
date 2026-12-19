@@ -1,6 +1,8 @@
+package me.mattco;
+
 /**
  * Indicates an error has occurred when trying to
- * interface with Voicemeeter.
+ * interface with me.mattco.Voicemeeter.
  */
 public class VoicemeeterException extends RuntimeException {
     public VoicemeeterException() {
