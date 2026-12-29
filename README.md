@@ -1,10 +1,10 @@
-## me.mattco.Voicemeeter Interface for Java using JNA
+## Voicemeeter Interface for Java using JNA
 
-This is an interface written with JNA to control me.mattco.Voicemeeter (and me.mattco.Voicemeeter 
-Banana) via it's API. The .dll file itself comes pre-installed with me.mattco.Voicemeeter,
+This is an interface written with JNA to control Voicemeeter (and Voicemeeter 
+Banana) via it's API. The .dll file itself comes pre-installed with Voicemeeter,
 however the files I based this interface off of come with the 
 VoicemeeterRemoteAPIPack (version 6). The RemoteAPIPack can be downloaded from the 
-[me.mattco.Voicemeeter API forum page](https://forum.vb-audio.com/viewtopic.php?f=8&t=346&sid=74a4f83ebfdb023cb2bf544f7f80827d). 
+[Voicemeeter API forum page](https://forum.vb-audio.com/viewtopic.php?f=8&t=346&sid=74a4f83ebfdb023cb2bf544f7f80827d). 
 
 #### Examples
 
@@ -14,7 +14,7 @@ when I had a certain program open, and return the values to default when I close
 program. Here is an example of such a program using this interface:
 
 ```java
-import me.mattco.Voicemeeter;
+import Voicemeeter;
 
 import java.util.Arrays;
 
