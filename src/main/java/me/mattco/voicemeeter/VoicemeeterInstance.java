@@ -1,4 +1,4 @@
-package me.mattco;/*
+package me.mattco.voicemeeter;/*
  * COPYRIGHT: Vincent Burel (c) 2015 All Rights Reserved
  */
 

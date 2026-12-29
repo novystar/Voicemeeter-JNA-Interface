@@ -1,4 +1,4 @@
-package me.mattco;
+package me.mattco.voicemeeter;
 
 import com.sun.jna.Memory;
 import com.sun.jna.Native;

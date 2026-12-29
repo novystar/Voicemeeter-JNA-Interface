@@ -1,4 +1,4 @@
-package me.mattco;
+package me.mattco.voicemeeter;
 
 /**
  * Indicates an error has occurred when trying to
